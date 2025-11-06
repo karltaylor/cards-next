@@ -76,6 +76,7 @@ describe("The player actions", () => {
   test("When the player 'Hits' they receive a card from the deck", () => {
     const initialGameState = setupGame();
     const newGameState = playerHits(initialGameState);
+
     expect(newGameState.cardDeck.length).toBe(initialGameState.cardDeck.length - 1);
     expect(newGameState.playerHand.length).toBe(initialGameState.playerHand.length + 1);
   });
@@ -86,16 +87,18 @@ describe("The player actions", () => {
       { suit: CardSuit.Clubs, rank: CardRank.Ten },
       { suit: CardSuit.Clubs, rank: CardRank.Six },
     ];
+
     const newGameState = playerStands(initialGameState);
     expect(newGameState.dealerHand.length).toBe(initialGameState.dealerHand.length + 1);
   });
 
-  test("When the player 'Stands' and the dealers score is 17 or more the dealer does not take another card", () => {
+  test("When the player 'Stands' and the dealer's score is 17 or more the dealer does not take another card", () => {
     const initialGameState = setupGame();
     initialGameState.dealerHand = [
       { suit: CardSuit.Clubs, rank: CardRank.Ten },
       { suit: CardSuit.Clubs, rank: CardRank.Seven },
     ];
+
     const newGameState = playerStands(initialGameState);
     expect(newGameState.dealerHand.length).toBe(initialGameState.dealerHand.length);
   });
@@ -114,56 +117,56 @@ describe("Determining the winner", () => {
     { suit: CardSuit.Clubs, rank: CardRank.Ace },
   ];
 
-  test("When the players or dealers hand is higher than 21 they go 'bust' and the other player wins", () => {
+  test("When the player's or dealer's hand is higher than 21 they go 'bust' and the other player wins", () => {
     const game = setupGame();
-
     const bustHand: Hand = [
       { suit: CardSuit.Clubs, rank: CardRank.Ten },
       { suit: CardSuit.Clubs, rank: CardRank.Ten },
       { suit: CardSuit.Clubs, rank: CardRank.Ten },
     ];
-    game.playerHand = bustHand;
 
+    game.playerHand = bustHand;
     expect(determineGameResult(game)).toBe("dealer_win");
 
     const game2 = setupGame();
-
     game2.dealerHand = bustHand;
     expect(determineGameResult(game2)).toBe("player_win");
   });
 
-  test("When the dealers hand is higher than the players hand the dealer wins", () => {
+  test("When the dealer's hand is higher than the player's hand the dealer wins", () => {
     const game = setupGame();
     game.dealerHand = winningHand;
     game.playerHand = losingHand;
+
     expect(determineGameResult(game)).toBe("dealer_win");
   });
 
-  test("When the players hand is higher than the dealers hand the player wins", () => {
+  test("When the player's hand is higher than the dealer's hand the player wins", () => {
     const game = setupGame();
     game.dealerHand = losingHand;
     game.playerHand = winningHand;
+
     expect(determineGameResult(game)).toBe("player_win");
   });
 
-  test("When the players and dealers score is equal the game is a draw", () => {
+  test("When the player's and dealer's score is equal the game is a draw", () => {
     const game = setupGame();
     const equalHand: Hand = [
       { suit: CardSuit.Clubs, rank: CardRank.Ten },
       { suit: CardSuit.Clubs, rank: CardRank.Ten },
     ];
+
     game.playerHand = equalHand;
     game.dealerHand = equalHand;
     expect(determineGameResult(game)).toBe("draw");
   });
 
-  test("When the players has Black Jack and the dealer doesn't the player will win", () => {
+  test("When the player has Black Jack and the dealer doesn't the player will win", () => {
     const game = setupGame();
     const blackJack: Hand = [
       { suit: CardSuit.Clubs, rank: CardRank.Ace },
       { suit: CardSuit.Clubs, rank: CardRank.King },
     ];
-
     const notBlackJack: Hand = [
       { suit: CardSuit.Clubs, rank: CardRank.Ace },
       { suit: CardSuit.Clubs, rank: CardRank.Five },
@@ -172,14 +175,12 @@ describe("Determining the winner", () => {
 
     game.playerHand = blackJack;
     game.dealerHand = notBlackJack;
-
     expect(calculateHandScore(blackJack)).toBe(21);
     expect(calculateHandScore(notBlackJack)).toBe(21);
     expect(determineGameResult(game)).toBe("player_win");
 
     game.playerHand = blackJack;
     game.dealerHand = blackJack;
-
     expect(determineGameResult(game)).toBe("draw");
   });
 });
