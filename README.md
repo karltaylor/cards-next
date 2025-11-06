@@ -4,7 +4,7 @@ Installation
 
 2 - Install required packages: `yarn` (or npm)
 
-3 - Run the local dev server with `yarn start`
+3 - Run the next app with `yarn dev`
 
 4 - Run the test suit with `yarn test`
 
