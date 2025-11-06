@@ -4,7 +4,8 @@ import {
   playerHits,
   playerStands,
   setupGame,
-} from "./game";
+} from "./page";
+
 import { Hand, CardSuit, CardRank } from "./types";
 
 describe("The game setup", () => {

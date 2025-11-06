@@ -7,6 +7,7 @@ export const CardImage = ({ suit, rank }: Card) => {
 
   return (
     <img
+      suppressHydrationWarning
       key={`${suit}-${card}`}
       alt={`${rank} of ${suit}`}
       src={`/cards/${suit.slice(0, -1)}_${card}.png`}
